@@ -1,0 +1,26 @@
+class Solution {
+    public int maxProfit(int[] prices) {
+        
+        int l = 0;
+        int r = 0;
+        int s = 0;
+
+        while(r != prices.length-1){
+            
+            if(l == r){
+                r++;
+            }
+            if(prices[l]> prices[r]){
+                l = r;
+                r++;
+            }
+            if(prices[r] > prices[l]){
+                int profit = prices[r] - prices[l];
+                s = Math.max(s, profit);
+                r++;
+            }
+        }
+
+        return s;
+    }
+}
